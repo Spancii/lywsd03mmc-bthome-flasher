@@ -111,7 +111,7 @@ async def scan(macs, secs: float = 20, tick=None, stop_when_all: bool = False) -
             m = by_name[name]
             bt = parse_bthome(a.service_data.get(UUID_FCD2, b""))
             prev = hits.get(m, {}).get("bthome") or {}
-            hits[m] = {"dev": d, "state": "atc", "rssi": a.rssi, "bthome": bt or prev}
+            hits[m] = {"dev": d, "state": "atc", "rssi": a.rssi, "bthome": {**prev, **bt}}
 
     async with BleakScanner(cb):
         t0 = time.time()
@@ -119,7 +119,7 @@ async def scan(macs, secs: float = 20, tick=None, stop_when_all: bool = False) -
             if tick:
                 tick(time.time() - t0, secs, len(hits))
             if stop_when_all and want <= set(hits) and all(
-                    h["state"] == "stock" or h["bthome"] for h in hits.values()):
+                    h["state"] == "stock" or "temp" in h["bthome"] for h in hits.values()):
                 break
             await asyncio.sleep(0.25)
     return hits
