@@ -33,6 +33,9 @@ A **[Releases](../../releases/latest)** oldalról:
 
 Csomagold ki, és indítsd el dupla kattintással.
 
+> Kipróbálva valódi hőmérőkön: macOS (Apple Silicon). A Windows és Linux változat elkészül és
+> átmegy az önteszten, de valódi hőmérővel még nem próbáltuk – ha működik nálad, jelezd egy Issue-ban.
+
 - **Windows:** ha a „Windows védelem” ablak jön fel → *További információ* → *Futtatás mindenképp*.
 - **Mac:** a program nincs Apple-aláírással, ezért az első dupla kattintásra a Mac letiltja.
   Ilyenkor: *Rendszerbeállítások → Adatvédelem és biztonság* → lent *„Megnyitás mindenképp”* → újra
@@ -77,6 +80,9 @@ method is an intermediate stock image first, then ATC. This tool does all of it:
 ### Download
 From **[Releases](../../releases/latest)**: Windows, macOS Apple Silicon, macOS Intel,
 Linux x64 or Linux arm64 (e.g. 64-bit Raspberry Pi) zip. Unzip and double-click.
+
+> Tested on real thermometers: macOS (Apple Silicon). Windows and Linux builds pass the self-test
+> but have not yet been tried with a real thermometer – please report in an Issue.
 
 - **Windows:** if SmartScreen appears → *More info* → *Run anyway*.
 - **Mac:** the program is not Apple-signed, so the first double-click is blocked. Then open
