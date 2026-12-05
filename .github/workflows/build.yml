@@ -22,6 +22,10 @@ jobs:
             asset: lywsd03mmc-flasher-macos-apple-silicon.zip
           - os: macos-15-intel
             asset: lywsd03mmc-flasher-macos-intel.zip
+          - os: ubuntu-22.04
+            asset: lywsd03mmc-flasher-linux-x64.zip
+          - os: ubuntu-22.04-arm
+            asset: lywsd03mmc-flasher-linux-arm64.zip
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

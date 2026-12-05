@@ -29,6 +29,7 @@ A **[Releases](../../releases/latest)** oldalról:
 - Windows: `lywsd03mmc-flasher-windows.zip`
 - Mac (M1/M2/M3/M4): `lywsd03mmc-flasher-macos-apple-silicon.zip`
 - Mac (Intel): `lywsd03mmc-flasher-macos-intel.zip`
+- Linux (PC): `lywsd03mmc-flasher-linux-x64.zip` · Linux (ARM, pl. Raspberry Pi 64 bit): `lywsd03mmc-flasher-linux-arm64.zip`
 
 Csomagold ki, és indítsd el dupla kattintással.
 
@@ -36,6 +37,9 @@ Csomagold ki, és indítsd el dupla kattintással.
 - **Mac:** a program nincs Apple-aláírással, ezért az első dupla kattintásra a Mac letiltja.
   Ilyenkor: *Rendszerbeállítások → Adatvédelem és biztonság* → lent *„Megnyitás mindenképp”* → újra
   dupla kattintás. Ha a Terminál Bluetooth-hozzáférést kér, engedélyezd.
+- **Linux:** terminálból: `unzip lywsd03mmc-flasher-linux-*.zip && ./lywsd03mmc-flasher`.
+  Kell hozzá a BlueZ (a legtöbb asztali Linuxon alapból fut), és legyen bekapcsolva a Bluetooth
+  (`bluetoothctl power on`).
 
 ### Előtte
 - A hőmérő legyen **hozzáadva a Mi Home appban** (ehhez a fiókhoz lépsz be).
@@ -71,13 +75,16 @@ method is an intermediate stock image first, then ATC. This tool does all of it:
 5. shows the first BTHome reading (temperature, humidity, battery).
 
 ### Download
-From **[Releases](../../releases/latest)**: Windows, macOS Apple Silicon or macOS Intel zip.
-Unzip and double-click.
+From **[Releases](../../releases/latest)**: Windows, macOS Apple Silicon, macOS Intel,
+Linux x64 or Linux arm64 (e.g. 64-bit Raspberry Pi) zip. Unzip and double-click.
 
 - **Windows:** if SmartScreen appears → *More info* → *Run anyway*.
 - **Mac:** the program is not Apple-signed, so the first double-click is blocked. Then open
   *System Settings → Privacy & Security* → *"Open Anyway"* at the bottom → double-click again.
   Allow Bluetooth access for Terminal when asked.
+- **Linux:** from a terminal: `unzip lywsd03mmc-flasher-linux-*.zip && ./lywsd03mmc-flasher`.
+  Needs BlueZ (running by default on most desktop distros) and Bluetooth powered on
+  (`bluetoothctl power on`).
 
 ### Before you start
 - The thermometer must be **added in the Mi Home app** (that's the account you log in with).

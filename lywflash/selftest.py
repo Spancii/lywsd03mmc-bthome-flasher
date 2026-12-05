@@ -76,6 +76,8 @@ def run() -> int:
             import bleak.backends.winrt.scanner  # noqa
         elif sys.platform == "darwin":
             import bleak.backends.corebluetooth.scanner  # noqa
+        elif sys.platform.startswith("linux"):
+            import bleak.backends.bluezdbus.scanner  # noqa
         from bleak import BleakScanner  # noqa
         import rich  # noqa
         return True
