@@ -31,8 +31,9 @@ A **[Releases](../../releases/latest)** oldalról:
 Csomagold ki, és indítsd el dupla kattintással.
 
 - **Windows:** ha a „Windows védelem” ablak jön fel → *További információ* → *Futtatás mindenképp*.
-- **Mac:** az első indításnál *jobb klikk → Megnyitás → Megnyitás* (a program nincs Apple-aláírással).
-  Ha a Bluetooth-hozzáférést kéri a Terminál, engedélyezd.
+- **Mac:** a program nincs Apple-aláírással, ezért az első dupla kattintásra a Mac letiltja.
+  Ilyenkor: *Rendszerbeállítások → Adatvédelem és biztonság* → lent *„Megnyitás mindenképp”* → újra
+  dupla kattintás. Ha a Terminál Bluetooth-hozzáférést kér, engedélyezd.
 
 ### Előtte
 - A hőmérő legyen **hozzáadva a Mi Home appban** (ehhez a fiókhoz lépsz be).
@@ -72,7 +73,8 @@ From **[Releases](../../releases/latest)**: Windows, macOS Apple Silicon or macO
 Unzip and double-click.
 
 - **Windows:** if SmartScreen appears → *More info* → *Run anyway*.
-- **Mac:** first start with *right-click → Open → Open* (the program is not Apple-signed).
+- **Mac:** the program is not Apple-signed, so the first double-click is blocked. Then open
+  *System Settings → Privacy & Security* → *"Open Anyway"* at the bottom → double-click again.
   Allow Bluetooth access for Terminal when asked.
 
 ### Before you start
