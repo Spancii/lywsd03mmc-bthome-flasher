@@ -1,0 +1,74 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: lywsd03mmc-flasher-windows.zip
+          - os: macos-latest
+            asset: lywsd03mmc-flasher-macos-apple-silicon.zip
+          - os: macos-15-intel
+            asset: lywsd03mmc-flasher-macos-intel.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Self-test (source)
+        run: python run.py --selftest
+      - name: Build
+        shell: bash
+        run: |
+          pyinstaller --onefile --name lywsd03mmc-flasher --collect-submodules bleak --collect-submodules lywflash run.py
+      - name: Self-test (built program)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then ./dist/lywsd03mmc-flasher.exe --selftest; else ./dist/lywsd03mmc-flasher --selftest; fi
+      - name: Package
+        shell: bash
+        run: |
+          mkdir pkg
+          cp README.md pkg/
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp dist/lywsd03mmc-flasher.exe pkg/
+            cd pkg && 7z a ../${{ matrix.asset }} . >/dev/null
+          else
+            cp dist/lywsd03mmc-flasher pkg/
+            chmod +x pkg/lywsd03mmc-flasher
+            cd pkg && zip -q ../${{ matrix.asset }} *
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*.zip

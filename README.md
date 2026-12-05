@@ -1,0 +1,109 @@
+# LYWSD03MMC → BTHome flasher
+
+**[Magyar](#magyar) · [English](#english)**
+
+One-click tool that converts a Xiaomi **LYWSD03MMC** thermometer with the new stock firmware
+**2.1.1_0159** to [pvvx's ATC firmware](https://github.com/pvvx/ATC_MiThermometer), advertising in
+**BTHome** format (Home Assistant discovers it automatically). No browser, no copy-pasting keys.
+
+---
+
+## Magyar
+
+### Mire jó?
+Az újabb gyári Xiaomi LYWSD03MMC hőmérőkre (firmware **2.1.1_0159**) a pvvx ATC firmware közvetlenül
+nem írható fel: „kész”-t mond, de a kijelző sötét marad (ld.
+[pvvx/ATC_MiThermometer#602](https://github.com/pvvx/ATC_MiThermometer/issues/602)). A bevált
+megoldás: előbb egy köztes gyári fájl, aztán az ATC. Ez a program ezt csinálja végig magától:
+
+1. letölti a firmware-t pvvx GitHubjáról (rögzített, ellenőrzött változat),
+2. belép a Xiaomi-fiókodba **QR-kóddal** (jelszót nem kér), és kilistázza a hőmérőidet,
+3. megkeresi Bluetooth-on, melyik van a közelben,
+4. a kiválasztottat átírja (2 lépés, állapotjelzővel, kb. 3–4 perc),
+5. a végén megmutatja az első BTHome-mérést (hőmérséklet, pára, elem).
+
+### Letöltés
+A **[Releases](../../releases/latest)** oldalról:
+- Windows: `lywsd03mmc-flasher-windows.zip`
+- Mac (M1/M2/M3/M4): `lywsd03mmc-flasher-macos-apple-silicon.zip`
+- Mac (Intel): `lywsd03mmc-flasher-macos-intel.zip`
+
+Csomagold ki, és indítsd el dupla kattintással.
+
+- **Windows:** ha a „Windows védelem” ablak jön fel → *További információ* → *Futtatás mindenképp*.
+- **Mac:** az első indításnál *jobb klikk → Megnyitás → Megnyitás* (a program nincs Apple-aláírással).
+  Ha a Bluetooth-hozzáférést kéri a Terminál, engedélyezd.
+
+### Előtte
+- A hőmérő legyen **hozzáadva a Mi Home appban** (ehhez a fiókhoz lépsz be).
+- Átírás előtt **zárd be teljesen a Mi Home appot** a telefonon, és tedd a hőmérőt a gép mellé.
+- A gépen legyen bekapcsolva a Bluetooth.
+
+### Biztonság
+- Csak a te fiókodban lévő, és a kiválasztott hőmérőt írja – a közelben lévő többi eszközhöz nem nyúl.
+- Nem állít át semmilyen más beállítást, Zigbee-t nem használ.
+- A kulcsok csak a memóriában vannak, sehova nem menti és nem küldi el őket.
+- Ha az átírás megszakad, a hőmérő a gyári firmware-rel indul újra – próbáld újra.
+- Más gyári firmware-rel (nem 2.1.1_0159) nem próbálkozik; ilyenkor a pvvx böngészős
+  [flasherét](https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html) használd.
+
+### Hiba esetén
+A program a végén kiírja a részletes napló helyét (`lywsd03mmc-flasher.log` a saját mappádban).
+Hibabejelentéshez ezt csatold egy [Issue](../../issues)-hoz.
+
+---
+
+## English
+
+### What it does
+Newer stock Xiaomi LYWSD03MMC thermometers (firmware **2.1.1_0159**) cannot take the pvvx ATC
+firmware directly: the flasher reports success, but the display stays dark (see
+[pvvx/ATC_MiThermometer#602](https://github.com/pvvx/ATC_MiThermometer/issues/602)). The working
+method is an intermediate stock image first, then ATC. This tool does all of it:
+
+1. downloads the firmware from pvvx's GitHub (pinned, checksum-verified version),
+2. logs in to your Xiaomi account with a **QR code** (no password) and lists your thermometers,
+3. finds which ones are in Bluetooth range,
+4. flashes the one you pick (2 steps, progress bar, about 3–4 minutes),
+5. shows the first BTHome reading (temperature, humidity, battery).
+
+### Download
+From **[Releases](../../releases/latest)**: Windows, macOS Apple Silicon or macOS Intel zip.
+Unzip and double-click.
+
+- **Windows:** if SmartScreen appears → *More info* → *Run anyway*.
+- **Mac:** first start with *right-click → Open → Open* (the program is not Apple-signed).
+  Allow Bluetooth access for Terminal when asked.
+
+### Before you start
+- The thermometer must be **added in the Mi Home app** (that's the account you log in with).
+- Before flashing, **fully close the Mi Home app** on the phone and put the thermometer next to the computer.
+- Bluetooth must be on.
+
+### Safety
+- Only the selected thermometer of your own account is written; other nearby devices are never touched.
+- No other settings are changed, no Zigbee.
+- Keys stay in memory only; they are never saved or sent anywhere.
+- If flashing is interrupted, the thermometer restarts with its stock firmware – just try again.
+- Other stock firmware versions (not 2.1.1_0159) are refused; use pvvx's browser
+  [flasher](https://pvvx.github.io/ATC_MiThermometer/TelinkMiFlasher.html) for those.
+
+### Run from source
+```
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt      # Windows: .venv\Scripts\pip ...
+.venv/bin/python run.py                         # --lang hu|en, --selftest
+```
+
+---
+
+## Credits
+- [pvvx/ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer) – the ATC firmware, the
+  intermediate stock image, the sign file and the TelinkMiFlasher logic this tool is ported from.
+- [PiotrMachowski/Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)
+  (MIT) – the Xiaomi cloud QR login.
+
+Not affiliated with Xiaomi. Use at your own risk.
+
+## License
+MIT
