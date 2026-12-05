@@ -2,6 +2,8 @@
 
 **[Magyar](#magyar) · [English](#english)**
 
+> 🤖 **Vibe-coded with [Claude](https://claude.ai) (Claude Code).** / **Claude-dal „vibe code”-olva készült.**
+
 One-click tool that converts a Xiaomi **LYWSD03MMC** thermometer with the new stock firmware
 **2.1.1_0159** to [pvvx's ATC firmware](https://github.com/pvvx/ATC_MiThermometer), advertising in
 **BTHome** format (Home Assistant discovers it automatically). No browser, no copy-pasting keys.
@@ -100,6 +102,7 @@ python3 -m venv .venv
 ---
 
 ## Credits
+- Written with [Claude](https://claude.ai) (Claude Code) – vibe coded, tested on real devices.
 - [pvvx/ATC_MiThermometer](https://github.com/pvvx/ATC_MiThermometer) – the ATC firmware, the
   intermediate stock image, the sign file and the TelinkMiFlasher logic this tool is ported from.
 - [PiotrMachowski/Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor)
